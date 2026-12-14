@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iván — Portafoli Personal | Not a perfect story. Just a real one.</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            slate: '#334155',
+                            electric: '#2563EB',
+                            amber: '#D97706',
+                            surface: '#FAFAFA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Subrayado elegante en navegación activa */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #2563EB;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Barra de progreso de lectura superior -->
+    <div id="reading-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-500 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Header Fijo / Navegación (Índice Superior) -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70 transition-all">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo / Nombre -->
+            <a href="#inici" class="font-display font-extrabold text-2xl tracking-tight text-slate-900 flex items-center gap-1 group">
+                <span>Iván</span><span class="text-blue-600 group-hover:scale-125 transition-transform">.</span>
+            </a>
+
+            <!-- Índice de navegación Desktop -->
+            <nav aria-label="Índex principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#qui-soc-smx" class="nav-link hover:text-slate-900 transition-colors">01. Qui sóc &amp; SMX</a>
+                <a href="#aportacio-mon" class="nav-link hover:text-slate-900 transition-colors">02. Aportació al món</a>
+                <a href="#gustos-aficions" class="nav-link hover:text-slate-900 transition-colors">03. Gustos i aficions</a>
+                <a href="#actualment" class="nav-link hover:text-slate-900 transition-colors">04. Actualment</a>
+            </nav>
+
+            <!-- Botón CTA sutil en Desktop + Menú Móvil -->
+            <div class="flex items-center gap-3">
+                <a href="#qui-soc-smx" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold tracking-wide hover:bg-blue-600 transition-colors shadow-sm">
+                    <span>Explorar Índex</span>
+                    <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Obrir menú" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-5 shadow-lg">
+            <div class="flex flex-col space-y-4 text-sm font-medium text-slate-700">
+                <a href="#qui-soc-smx" class="mobile-link flex items-center justify-between py-1 hover:text-blue-600">
+                    <span>01. Qui sóc &amp; SMX</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </a>
+                <a href="#aportacio-mon" class="mobile-link flex items-center justify-between py-1 hover:text-blue-600">
+                    <span>02. Aportació al món</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </a>
+                <a href="#gustos-aficions" class="mobile-link flex items-center justify-between py-1 hover:text-blue-600">
+                    <span>03. Gustos i aficions</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </a>
+                <a href="#actualment" class="mobile-link flex items-center justify-between py-1 hover:text-blue-600">
+                    <span>04. Actualment</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- SECCIÓN HERO (Portada) -->
+        <section id="inici" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 overflow-hidden">
+            <!-- Decoración de fondo minimalista -->
+            <div class="absolute top-20 right-0 -z-10 w-80 h-80 sm:w-[32rem] sm:h-[32rem] bg-blue-100/50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -z-10 w-72 h-72 bg-amber-100/40 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-3xl">
+                    <!-- Lema / Subtítulo distintivo -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs mb-7 reveal active">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium tracking-wide text-slate-700 italic">
+                            “Not a perfect story. Just a real one.”
+                        </span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.25rem] tracking-tight text-slate-900 leading-[1.1] mb-6 reveal active">
+                        Hola, sóc <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-700 to-blue-600">Iván.</span>
+                    </h1>
+
+                    <!-- Introducción personal y académica -->
+                    <p class="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal mb-9 max-w-2xl reveal active">
+                        Estudiant de <strong class="font-semibold text-slate-900">Sistemes Microinformàtics i Xarxes (SMX)</strong> mogut per la curiositat constant d'aprendre cada dia més i conéixer gent nova. Un perfil autèntic amb disciplina esportiva, mentalitat emprenedora i vocació per ajudar les persones.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap items-center gap-4 reveal active">
+                        <a href="#qui-soc-smx" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-slate-900 text-white font-semibold text-sm hover:bg-blue-600 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                            <span>Explorar el meu perfil</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#aportacio-mon" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-slate-800 border border-slate-200 font-semibold text-sm hover:border-slate-300 hover:bg-slate-50 transition-all">
+                            <span>Les meues metes</span>
+                            <i data-lucide="compass" class="w-4 h-4 text-blue-600"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta rápida de Índice / Resumen Ejecutivo -->
+                <div class="mt-16 sm:mt-20 pt-8 border-t border-slate-200/80 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+                    <a href="#qui-soc-smx" class="group p-4 rounded-2xl bg-white border border-slate-200/70 hover:border-blue-300 transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">01 · Formació</span>
+                        <p class="font-display font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">Per què SMX?</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Curiositat i noves connexions</p>
+                    </a>
+                    <a href="#aportacio-mon" class="group p-4 rounded-2xl bg-white border border-slate-200/70 hover:border-blue-300 transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">02 · Propòsit</span>
+                        <p class="font-display font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">Aportació al món</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Policia, empresa, DJ i físic</p>
+                    </a>
+                    <a href="#gustos-aficions" class="group p-4 rounded-2xl bg-white border border-slate-200/70 hover:border-blue-300 transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">03 · Essència</span>
+                        <p class="font-display font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">Gustos i aficions</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Amics, futbol i cafè a les 16:30</p>
+                    </a>
+                    <a href="#actualment" class="group p-4 rounded-2xl bg-white border border-slate-200/70 hover:border-blue-300 transition-all">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">04 · Present</span>
+                        <p class="font-display font-bold text-slate-900 mt-1 group-hover:text-blue-600 transition-colors">El meu dia a dia</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Gimnàs i rutes fora d'Albaida</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: QUI SÓC & PER QUÈ ESTIC ESTUDIANT SMX -->
+        <section id="qui-soc-smx" class="py-20 sm:py-24 px-5 sm:px-8 bg-white border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Columna izquierda: Narrativa principal -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">
+                            <span>01</span>
+                            <span class="w-6 h-[1.5px] bg-blue-600"></span>
+                            <span>Qui sóc &amp; Per què SMX</span>
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-6">
+                            La curiositat com a motor d'aprenentatge i creixement personal.
+                        </h2>
+                        <div class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                            <p>
+                                Sóc <strong class="font-semibold text-slate-900">Iván</strong>, una persona inquieta i oberta a tot allò que em permeta evolucionar. El que realment m'ha impulsat a apuntar-me al cicle de <strong class="font-semibold text-slate-900">Sistemes Microinformàtics i Xarxes (SMX)</strong> és la curiositat per aprendre cada vegada més i l'oportunitat de conéixer gent nova.
+                            </p>
+                            <p>
+                                Entenc aquesta etapa formativa no només com una base tècnica imprescindible per al món actual, sinó com un espai on compartir experiències, ampliar horitzons i construir relacions autèntiques.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Pilares de SMX -->
+                    <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4 reveal">
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-200 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-4">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Curiositat constant</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Ganes d'entendre com funciona la tecnologia i d'adquirir nous coneixements cada dia dins i fora de l'aula.
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-200 transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-4">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-1.5">Conéixer gent nova</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Valorar el component humà, fer equip amb nous companys i créixer junts en aquesta etapa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: APORTACIÓ AL MÓN I VISIÓ DE FUTUR -->
+        <section id="aportacio-mon" class="py-20 sm:py-28 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- Cabecera de sección -->
+                <div class="max-w-2xl mb-14 reveal">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">
+                        <span>02</span>
+                        <span class="w-6 h-[1.5px] bg-blue-600"></span>
+                        <span>Aportació al món &amp; Visió de futur</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                        Què puc aportar per a fer un món un poc millor?
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Quatre pilars que defineixen la meua ambició, la meua disciplina i la manera en què vull deixar empremta en la societat.
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Tarjetas Ejecutivas -->
+                <div class="grid md:grid-cols-2 gap-6 reveal">
+                    <!-- Tarjeta 1: Vocació de servei (Futur Policia) -->
+                    <article class="group p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                                    Vocació de Servei
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Futur Policia</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Com a futur policia, el meu objectiu principal és ajudar les persones, aportar seguretat, proximitat i suport real a qui més ho necessite en el dia a dia.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2: Esperit Emprenedor -->
+                    <article class="group p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-amber-600 transition-colors">
+                                    <i data-lucide="rocket" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">
+                                    Mentalitat de Negoci
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Esperit Emprenedor</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Des de ben xicotet he tingut clar que m'agradaria ser emprenedor. Tinc iniciativa pròpia per a crear projectes, detectar oportunitats i construir el meu propi camí.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3: Superació Física -->
+                    <article class="group p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                                    <i data-lucide="dumbbell" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                                    Constància i Esforç
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Un físic monumental</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Crec fermament en el valor de la disciplina física i la superació personal. Treballar un físic monumental no és només estètica, sinó salut, força de voluntat i preparació per als reptes del futur.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 4: Passió per la Música (DJ) -->
+                    <article class="group p-7 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
+                                    <i data-lucide="disc-3" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                    Creativitat i Ritme
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mb-3">La vida de DJ</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Últimament m'estic apassionant pel món de DJ. M'atrau la capacitat de transmetre energia, connectar amb la gent a través de la música i crear bon ambient allà on vaja.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: QUÈ M'AGRADA FER (GUSTOS I AFICIONS) -->
+        <section id="gustos-aficions" class="py-20 sm:py-28 px-5 sm:px-8 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto">
+                <!-- Cabecera -->
+                <div class="max-w-2xl mb-14 reveal">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400 mb-3">
+                        <span>03</span>
+                        <span class="w-6 h-[1.5px] bg-blue-400"></span>
+                        <span>Gustos i aficions</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight mb-4">
+                        Els moments, els colors i la gent que em defineixen.
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg">
+                        Més enllà dels estudis i les metes professionals, el que realment m'ompli són les petites rutines amb els meus.
+                    </p>
+                </div>
+
+                <!-- Grid de 3 bloques principales -->
+                <div class="grid lg:grid-cols-3 gap-6 reveal">
+                    <!-- Bloque 1: Tiempo con amigos y anécdotas -->
+                    <div class="p-7 rounded-3xl bg-slate-800/70 border border-slate-700/80 hover:border-blue-500/50 transition-all">
+                        <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-6">
+                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Amics, Play i anècdotes</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            M'encanta jugar a la Play o simplement pegar voltes amb els meus amics de col·legeo. Però el que més gaudisc del món és asseure'ns i contar anècdotes de la nostra vida.
+                        </p>
+                    </div>
+
+                    <!-- Bloque 2: El ritual de las 16:30 h -->
+                    <div class="p-7 rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 border border-blue-500 shadow-lg relative overflow-hidden">
+                        <div class="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-6">
+                            <i data-lucide="coffee" class="w-5 h-5"></i>
+                        </div>
+                        <div class="inline-block px-2.5 py-0.5 rounded-md bg-white/15 text-white text-xs font-bold tracking-wider mb-2">
+                            16:30 H · TRADICIÓ DIÀRIA
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">El ritual del cafè de vesprada</h3>
+                        <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                            Normalment quedem a les <strong class="text-white font-semibold">16:30 h</strong> per a prendre un cafè a un bar i ens passem tota la vesprada allí xarrant sense mirar el rellotge.
+                        </p>
+                    </div>
+
+                    <!-- Bloque 3: Pasión por el Fútbol -->
+                    <div class="p-7 rounded-3xl bg-slate-800/70 border border-slate-700/80 hover:border-amber-500/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-6">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Passió pel futbol</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Sóc seguidor fidel de dos equips amb molta identitat i caràcter:
+                            </p>
+                        </div>
+                        <!-- Badges de los equipos -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="font-display font-semibold text-sm text-white">Atlètic de Madrid</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="font-display font-semibold text-sm text-white">U. D. Las Palmas</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: ACTUALMENT (EL MEU DIA A DIA) -->
+        <section id="actualment" class="py-20 sm:py-28 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl mb-14 reveal">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">
+                        <span>04</span>
+                        <span class="w-6 h-[1.5px] bg-blue-600"></span>
+                        <span>Actualment</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                        Com és el meu dia a dia ara mateix.
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Equilibri entre entrenament, amistat i desconnexió fora de la rutina.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 sm:gap-8 reveal">
+                    <!-- Rutina diaria -->
+                    <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xs relative overflow-hidden">
+                        <div class="flex items-center gap-3 text-blue-600 font-semibold text-sm mb-4">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                            <span>Rutina i Amistat</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-4">
+                            Gimnàs i passejades amb els amics
+                        </h3>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Actualment vaig al gimnàs amb els meus amics per a entrenar junts i mantindre'ns en forma. Després de l'entrenament, ens agrada pegar una volta tranquil·lament i parlar del nostre dia a dia.
+                        </p>
+                    </div>
+
+                    <!-- Escapadas fuera de Albaida -->
+                    <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-200/70 shadow-xs relative overflow-hidden">
+                        <div class="flex items-center gap-3 text-amber-600 font-semibold text-sm mb-4">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            <span>Escapades i Desconnexió</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-4">
+                            Eixir fora d'Albaida a passar el dia
+                        </h3>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            On més gaudisc de veritat és quan ens n'anem fora d'<strong class="font-semibold text-slate-900">Albaida</strong> a passar el dia, canviar d'aires, descobrir nous llocs i desconnectar al màxim amb bona companyia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="bg-white border-t border-slate-200/80 py-12 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-display font-bold text-lg text-slate-900">
+                    Iván — Portafoli Personal<span class="text-blue-600">.</span>
+                </p>
+                <p class="text-sm text-slate-500 italic mt-1">
+                    “Not a perfect story. Just a real one.”
+                </p>
+            </div>
+
+            <a href="#inici" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white text-xs font-semibold transition-all">
+                <span>Tornar dalt</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Scripts de interactividad -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Menú móvil toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Barra de progreso de lectura + Sección activa en el índice
+        const progressBar = document.getElementById('reading-progress');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Progreso de scroll
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${scrollPercent}%`;
+
+            // Resaltar enlace activo en navegación superior
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 140;
+                if (scrollTop >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-slate-900');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active', 'text-slate-900');
+                }
+            });
+        });
+
+        // Animación suave de aparición al hacer scroll (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
